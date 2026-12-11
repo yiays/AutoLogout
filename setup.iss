@@ -80,6 +80,7 @@ begin
   if not WizardSilent then
   begin
     Dependency_AddDotNet100;      // Add .NET 10.0 if needed
+    Dependency_AddWinAppRuntime2; // Add Windows App SDK 2 if needed
   end;
 
   Result := True;
