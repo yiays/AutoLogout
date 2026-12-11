@@ -135,6 +135,11 @@ namespace AutoLogout
                 Console.WriteLine($"Failed to call {endpoint}: {ex.Message}");
                 return new ApiResult<T> { success = false };
             }
+            catch (TaskCanceledException ex)
+            {
+                Console.WriteLine($"Failed to call {endpoint}: {ex.Message}");
+                return new ApiResult<T> { success = false };
+            }
 
             if (response.Headers.TryGetValues("X-Api-Version", out var apiVersionHeaders))
             {
