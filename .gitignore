@@ -386,3 +386,6 @@ InteropTests/NativeTests/out
 **/ScratchProject/
 **/ScratchProjectWithInternals/
 CodeDependencies.iss
+
+# Ignore wingetcreate folders
+/manifests
