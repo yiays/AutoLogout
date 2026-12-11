@@ -269,7 +269,7 @@ namespace AutoLogout
         
         public async Task<UpdateCheckResult> UpdateCheck()
         {
-            // Request the server deletes all client data
+            // Get the latest version information online
             var apiResult = await ApiCall<UpdateCheckResult>("update", HttpMethod.Get, null, null);
             if(apiResult.success)
                 return apiResult.result;

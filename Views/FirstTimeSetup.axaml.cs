@@ -12,7 +12,7 @@ public partial class FirstTimeSetup : Window
     public string Version { get {
             var result = Assembly.GetEntryAssembly()
                 ?.GetCustomAttribute<AssemblyInformationalVersionAttribute>()
-                ?.InformationalVersion ?? "1.0.0";
+                ?.InformationalVersion ?? "0.0.0";
             if(result.IndexOf('+')>0)
                 result = result[..result.IndexOf('+')];
             return "v"+result;
