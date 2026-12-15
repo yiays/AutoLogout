@@ -92,6 +92,10 @@ public partial class MainWindow : Window
             }
             else
             {
+                if(State.Current.RemainingTime == State.Current.TimeUntilBedtime)
+                    LabelTitle.Text = "Time until bedtime";
+                else
+                    LabelTitle.Text = "Time limit";
                 var timeSpan = TimeSpan.FromSeconds((int)State.Current.RemainingTime);
                 LabelTimer.Text = string.Format("{0:D2}:{1:D2}.{2:D2}", timeSpan.Hours, timeSpan.Minutes, timeSpan.Seconds);
 
@@ -120,6 +124,7 @@ public partial class MainWindow : Window
                     "Time limit warning"
                 );
                 _ = alert.ShowDialog(this);
+                _ = player.Play("Resources/alarm.wav");
                 State.Current.Intent = UserIntent.Grace;
             }
             else if (State.Current.RemainingTime <= 0)

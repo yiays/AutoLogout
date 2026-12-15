@@ -153,7 +153,10 @@ public class AppState
             // Otherwise calculate time limit including bedtime
             int? timelimit = Store.todayTimeLimit == -1? null: Store.todayTimeLimit;
             var bedtime = TimeUntilBedtime;
-            if(timelimit is null) return null;
+            if(timelimit is null) {
+                if(bedtime is null) return null;
+                else return Math.Max((int)bedtime, 0);
+            }
             var usedtime = timelimit - Store.usedTime;
             if(bedtime is null || usedtime < bedtime) return Math.Max((int)usedtime, 0);
             return Math.Max((int)bedtime, 0);
